@@ -1,0 +1,32 @@
+<svg width="300" height="83" viewBox="0 0 300 83" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradLeaf" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#81C784"/>
+    </linearGradient>
+
+    <!-- 可読性アウトライン -->
+    <filter id="textOutline">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="dilated"/>
+      <feFlood flood-color="rgba(255,255,255,0.75)" result="color"/>
+      <feComposite in="color" in2="dilated" operator="in" result="outline"/>
+      <feMerge>
+        <feMergeNode in="outline"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Leaf -->
+  <ellipse cx="42" cy="41.5" rx="18" ry="28" fill="url(#gradLeaf)" transform="rotate(-20 42 41.5)"/>
+  <line x1="42" y1="24" x2="42" y2="59" stroke="rgba(255,255,255,0.85)" stroke-width="2"/>
+
+  <!-- Text : 中央ライン(42px)の右に配置 & 垂直中央へ -->
+  <text x="70" y="55"
+        font-family="Brush Script MT, cursive"
+        font-size="36"
+        fill="#2E7D32"
+        filter="url(#textOutline)">
+    Sample Cafe
+  </text>
+</svg>
